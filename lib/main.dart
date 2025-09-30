@@ -11,7 +11,7 @@ class FlutterApp extends StatelessWidget {
   final ValueNotifier<bool> darkNotifier = ValueNotifier(true);
   final ValueNotifier<double> widthFactorNotifier = ValueNotifier(1.0);
 
-  // Simulación de login (aquí podrías usar un estado real)
+  // Simulación de login
   final ValueNotifier<bool> isLoggedIn = ValueNotifier(false);
 
   @override
@@ -28,7 +28,6 @@ class FlutterApp extends StatelessWidget {
                 )
               : LoginPage(
                   onLoginSuccess: () {
-                    // Cuando el login sea exitoso
                     isLoggedIn.value = true;
                   },
                 ),

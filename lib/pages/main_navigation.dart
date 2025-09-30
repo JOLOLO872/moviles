@@ -1,28 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:alethia/pages/Inicio_page.dart';
-import '../pages/search_page.dart';
-import '../pages/pelicula_x_page.dart';
-import '../pages/preferencias.dart';
-import '../pages/login_page.dart';
+import 'package:alethia/pages/search_page.dart';
+import 'package:alethia/pages/pelicula_x_page.dart';
+import 'package:alethia/pages/preferencias.dart';
 
 class MainNavigation extends StatefulWidget {
   final ValueNotifier<bool> darkNotifier;
   final ValueNotifier<double> widthFactorNotifier;
 
-  MainNavigation({
+  const MainNavigation({
     super.key,
     required this.darkNotifier,
     required this.widthFactorNotifier,
   });
 
   @override
-  _MainNavigationState createState() => _MainNavigationState();
+  State<MainNavigation> createState() => _MainNavigationState();
 }
 
 class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
 
-  // Lista de páginas que se mostrarán
   late final List<Widget> _pages;
 
   @override
@@ -46,14 +44,14 @@ class _MainNavigationState extends State<MainNavigation> {
           builder: (context, widthFactor, child) {
             return Scaffold(
               backgroundColor: isDark ? Colors.black : Colors.white,
-              body: Center(
-                child: Container(
-                  width: MediaQuery.of(context).size.width * widthFactor,
-                  child: IndexedStack(
-                    index: _currentIndex,
-                    children: _pages,
-                  ),
-                ),
+              body: IndexedStack(
+                index: _currentIndex,
+                children: _pages
+                    .map((page) => Container(
+                          width: MediaQuery.of(context).size.width * widthFactor,
+                          child: page,
+                        ))
+                    .toList(),
               ),
               bottomNavigationBar: BottomNavigationBar(
                 backgroundColor: Colors.black,
@@ -67,22 +65,10 @@ class _MainNavigationState extends State<MainNavigation> {
                   });
                 },
                 items: const [
-                  BottomNavigationBarItem(
-                    icon: Icon(Icons.home),
-                    label: 'Home',
-                  ),
-                  BottomNavigationBarItem(
-                    icon: Icon(Icons.search),
-                    label: 'Search',
-                  ),
-                  BottomNavigationBarItem(
-                    icon: Icon(Icons.movie),
-                    label: 'Movies',
-                  ),
-                  BottomNavigationBarItem(
-                    icon: Icon(Icons.settings),
-                    label: 'Prefs',
-                  ),
+                  BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+                  BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
+                  BottomNavigationBarItem(icon: Icon(Icons.movie), label: 'Movies'),
+                  BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Prefs'),
                 ],
               ),
             );

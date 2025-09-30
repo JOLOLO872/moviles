@@ -3,6 +3,8 @@ import '../widgets/rating_row.dart';
 import '../widgets/custom_button.dart';
 
 class PeliculaXPage extends StatelessWidget {
+  const PeliculaXPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -29,7 +31,7 @@ class PeliculaXPage extends StatelessWidget {
               children: [
                 Text("The Midnight Bloom",
                     style: TextStyle(color: Colors.white, fontSize: 22)),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Text("2023 · 2h 15m",
                     style: TextStyle(color: Color(0xFFC69193), fontSize: 14)),
               ],
@@ -37,19 +39,19 @@ class PeliculaXPage extends StatelessWidget {
           ),
           const SizedBox(height: 16),
 
-          // Ratings usando widget
+          // Ratings
           Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-          children: [
-            RatingRow(stars: 5, percentage: "40%", count: "5"),
-            RatingRow(stars: 4, percentage: "30%", count: "4"),
-            RatingRow(stars: 3, percentage: "15%", count: "3"),
-            RatingRow(stars: 2, percentage: "10%", count: "2"),
-            RatingRow(stars: 1, percentage: "5%", count: "1"),
-          ],
-        ),
-      ),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: [
+                RatingRow(stars: 5, percentage: "40%", count: "5"),
+                RatingRow(stars: 4, percentage: "30%", count: "4"),
+                RatingRow(stars: 3, percentage: "15%", count: "3"),
+                RatingRow(stars: 2, percentage: "10%", count: "2"),
+                RatingRow(stars: 1, percentage: "5%", count: "1"),
+              ],
+            ),
+          ),
           const SizedBox(height: 16),
 
           // Descripción
